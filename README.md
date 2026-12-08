@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Prompt-based Knowledge Graph API
 
 Flask API that builds RDF/Turtle knowledge graphs from text using Ollama and few-shot prompts, without external Wikidata queries.
@@ -63,3 +64,6 @@ Tests use doubles for external services. CI runs the same checks on Python 3.12 
 ## Documentation
 
 [Run guide](docs/how-to-run.md) · [API](docs/analyze.md) · [Prompts](docs/prompt.md) · [Testing](docs/how-to-test.md)
+=======
+# prompt-based
+>>>>>>> origin/main
