@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Prompt-based Knowledge Graph API
 
 Flask API that builds RDF/Turtle knowledge graphs from text using Ollama and few-shot prompts, without external Wikidata queries.
@@ -35,7 +34,6 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/analyze -ContentType a
 
 The model generates an RDF string as raw Turtle directly from the system prompt, examples, and input text using Ollama's `/api/generate`. RDFLib parses the string and serializes the resulting graph as Turtle for the HTTP response's `rdf` field. Invalid output is retried with parser feedback, with up to three RDF attempts. JSON wrappers are invalid model output. See the [API contract](docs/analyze.md) for request fields, response fields, and errors.
 
-Ontology-based uses the same generation settings, system prompt, examples and retry template. Its few-shot prompt adds one instruction to use Wikidata MCP during grounding, and retrieved results become separate evidence for RDF generation. See the [prompt comparison](docs/prompt.md#comparison-with-ontology-based).
 
 ## Configuration and logs
 
@@ -64,6 +62,3 @@ Tests use doubles for external services. CI runs the same checks on Python 3.12 
 ## Documentation
 
 [Run guide](docs/how-to-run.md) · [API](docs/analyze.md) · [Prompts](docs/prompt.md) · [Testing](docs/how-to-test.md)
-=======
-# prompt-based
->>>>>>> origin/main

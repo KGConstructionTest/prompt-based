@@ -39,8 +39,6 @@ With the notebook requirements installed, run from the combined workspace root:
 python -m unittest discover -s notebooks/tests -v
 ```
 
-These checks verify the single MCP sentence in the ontology few-shot template, identical system/retry files, matching prompt paths and LLM defaults, expanded Compose settings, notebook generation, evaluation and resume behavior. Project virtual environments are used for client request capture; missing environments cause those captures to be skipped.
-
 ## Live verification
 
 Start the dependencies and API following the [run guide](how-to-run.md). Check `GET /health`, then send the [README example](../README.md#usage). Inspect the RDF and JSONL logs. Live checks depend on model behavior and network availability and are not part of CI.
