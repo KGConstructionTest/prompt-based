@@ -125,7 +125,7 @@ def test_non_finite_generation_options_use_finite_defaults(monkeypatch, value):
 @pytest.mark.parametrize("value", ["0", "-1", "invalid", "nan", "inf", "-inf", ""])
 def test_non_positive_or_invalid_ollama_timeout_uses_default(monkeypatch, value):
     monkeypatch.setenv("OLLAMA_TIMEOUT_SECONDS", value)
-    assert OllamaClientConfig.from_env().timeout_seconds == 660
+    assert OllamaClientConfig.from_env().timeout_seconds == 3600
 
 
 def test_zero_generation_settings_remain_zero(monkeypatch):
@@ -160,7 +160,7 @@ def test_default_profile_is_forwarded_unchanged_for_initial_and_retry(monkeypatc
 
     assert post.call_count == 2
     for call in post.call_args_list:
-        assert call.kwargs["timeout"] == 660
+        assert call.kwargs["timeout"] == 3600
         assert call.kwargs["json"]["model"] == "llama3.1:8b"
         assert call.kwargs["json"]["options"] == {
             "seed": 42,

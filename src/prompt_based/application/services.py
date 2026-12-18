@@ -41,7 +41,7 @@ class KnowledgeGraphService:
         ollama_client: GenerationClient,
         request_logger: RequestLogger | None = None,
         generation_logger: RequestLogger | None = None,
-        analyze_timeout_seconds: float = 660.0,
+        analyze_timeout_seconds: float = 3600.0,
     ) -> None:
         self.prompt_repository = prompt_repository
         self.default_prompt = default_prompt
