@@ -67,12 +67,12 @@ The two generation APIs use these defaults in their configuration and `.env.exam
 | `OLLAMA_TEMPERATURE` | `0` |
 | `OLLAMA_TOP_K` / `OLLAMA_TOP_P` / `OLLAMA_MIN_P` | `1` / `1` / `0` |
 | `OLLAMA_NUM_CTX` / `OLLAMA_NUM_PREDICT` | `8192` / `2048` |
-| `OLLAMA_TIMEOUT_SECONDS` | `660` seconds per model call |
+| `OLLAMA_TIMEOUT_SECONDS` | `3600` seconds; also caps the total analysis budget |
 | `OLLAMA_STOP` | Empty; no stop sequence |
 
 Use a base Ollama URL; the client calls `/api/generate`. The model must return an RDF string as raw Turtle for the RDF stage. RDFLib parses it, rejects an empty graph and serializes the graph as Turtle in the HTTP `rdf` field. JSON wrappers are invalid RDF output.
 
-These two pipelines use RDF retries only, with `max_rdf_attempts` clamped to 1-3. A complete request may include several model calls, so the per-call timeout is not a total analysis budget. See the [prompt guide](prompt.md) for the exact template difference and parser behavior.
+These two pipelines use RDF retries only, with `max_rdf_attempts` clamped to 1-3. `OLLAMA_TIMEOUT_SECONDS` also caps the total analysis budget, including all RDF attempts. Each model call uses the smaller of its configured timeout and the remaining analysis time. An exhausted budget returns HTTP 504 before starting another model call. The default notebook read timeout is 3660 seconds. See the [prompt guide](prompt.md) for the exact template difference and parser behavior.
 
 ## Logs and troubleshooting
 

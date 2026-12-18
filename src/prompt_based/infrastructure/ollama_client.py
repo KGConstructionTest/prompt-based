@@ -97,7 +97,7 @@ class OllamaClientConfig:
             url=url,
             model=model,
             options=options,
-            timeout_seconds=timeout if timeout is not None and timeout > 0 else 660.0,
+            timeout_seconds=timeout if timeout is not None and timeout > 0 else 3600.0,
         )
 
 
